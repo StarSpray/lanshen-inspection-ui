@@ -1,0 +1,18 @@
+services:
+  inspection-ui:
+    build:
+      context: .
+    restart: always
+    container_name: inspection-ui
+    image: inspection-ui
+    networks:
+      - spring_cloud_default
+    external_links:
+      - inspection-gateway
+    ports:
+      - 80:80
+
+# 加入到后端网络， 默认为 inspection_default  | docker network ls   查看
+networks:
+  spring_cloud_default:
+    external: true
